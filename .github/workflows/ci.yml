@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check
+        run: for f in $(find src tools -name '*.js' -o -name '*.mjs'); do node --check "$f"; done
+      - name: Unit tests
+        run: npm test
+
+  photosensitivity:
+    # Renders every preset at maximum tempo in headless Chrome and checks the
+    # frames against the WCAG 2.3.1 flash thresholds.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Flash check
+        run: npm run check:flash

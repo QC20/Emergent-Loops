@@ -1,0 +1,15 @@
+{
+  "name": "Emergent Loops",
+  "short_name": "Emergent Loops",
+  "description": "A real-time generative field of simplex noise read through polar and cartesian space at once.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "media/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "media/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
